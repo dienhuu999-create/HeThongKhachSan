@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      .crs {
+        width: 90%;
+        margin: auto;
+        position: relative;
+      }
+      .crs .list::-webkit-scrollbar {
+        display: none;
+      }
+      .crs .list {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+      }
+      .crs .list-item {
+        min-width: 50%;
+      }
+
+      .crs .card {
+        width: 100%;
+      }
+      .crs .card img {
+        height: 250px;
+      }
+      .crs #bt {
+        display: flex;
+        height: 350px;
+        position: absolute;
+        width: 10%;
+        text-align: center;
+        justify-content: center;
+        align-items: center;
+      }
+      .crs .right:hover,
+      .crs .left:hover {
+        margin: auto;
+        color: rgb(15, 202, 226);
+        border: none;
+        background: rgba(184, 180, 180, 0.2);
+        transition: 0.3s;
+        border-radius: 15px;
+      }
+      .crs .left {
+        position: absolute;
+        font-size: 60px;
+        color: aliceblue;
+        left: 0;
+        top: 0;
+      }
+      .crs .right {
+        position: absolute;
+        font-size: 60px;
+        color: aliceblue;
+        right: 0;
+        top: 0;
+      }
+      .card-body {
+        text-align: center;
+      }
+    </style>
+    <script src="../jquery-4.0.0.js"></script>
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script>
+      $(document).ready(function () {
+        let itemwidth = $(".card").outerWidth(true);
+        let count = 0;
+        let n = 1;
+        function nextslide() {
+          if (!$(".list").is(":animated")) {
+            if (count == n) {
+              count = 0;
+              $(".list").animate(
+                {
+                  scrollLeft: 0,
+                },
+                400,
+              );
+            } else {
+              $(".list").animate(
+                {
+                  scrollLeft: "+=" + (itemwidth + 20),
+                },
+                400,
+              );
+              count++;
+            }
+          }
+        }
+        $(".right").click(nextslide);
+        let auto = setInterval(nextslide, 3000);
+
+        $(".left").click(function (e) {
+          if (count == 0) {
+            $(".list").animate(
+              {
+                scrollLeft: "+=" + (itemwidth + 20) * 3,
+              },
+              400,
+            );
+            count = n;
+          } else {
+            $(".list").animate(
+              {
+                scrollLeft: "-=" + (itemwidth + 20),
+              },
+              400,
+            );
+            count--;
+          }
+        });
+      });
+      $(".crs").hover(
+        function () {
+          clearInterval(auto);
+        },
+        function () {
+          let auto = setInterval(nextslide, 3000);
+        },
+      );
+    </script>
+  </head>
+  <body>
+    <div class="crs">
+      <div class="list">
+        <div class="list-item">
+          <div class="card">
+            <img src="../IMG/skcrs1.webp" alt="" />
+            <div class="card-body">
+              <h5 class="card-title">Spa</h5>
+              <p class="card-text">Thư giãn và tận hưởng</p>
+            </div>
+            <!-- <div class="card-footer text-muted">...</div> -->
+          </div>
+        </div>
+
+        <div class="list-item">
+          <div class="card">
+            <img src="../IMG/gymcrs1.webp" alt="" />
+            <div class="card-body">
+              <h5 class="card-title">Phòng Gym</h5>
+              <p class="card-text">Chắc khỏe và dẻo dai</p>
+            </div>
+            <!-- <div class="card-footer text-muted">...</div> -->
+          </div>
+        </div>
+
+        <div class="list-item">
+          <div class="card">
+            <img src="../IMG/hbcrs1.webp" alt="" />
+            <div class="card-body">
+              <h5 class="card-title">Hồ Bơi</h5>
+              <p class="card-text">Xã Stress cùng với làn nước mát</p>
+            </div>
+            <!-- <div class="card-footer text-muted">...</div> -->
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn left" id="bt">&#10096;</button>
+      <button type="button" class="btn right" id="bt">&#10097;</button>
+    </div>
+  </body>
+</html>

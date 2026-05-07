@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        height: 100%;
+      }
+      /* mobile */
+      @media (max-width: 767px) {
+        body {
+          padding-bottom: 60px;
+          padding-top: 0px;
+        }
+      }
+
+      /* desktop */
+      @media (min-width: 768px) {
+        body {
+          padding-top: 80px;
+          padding-bottom: 0px;
+        }
+      }
+      #logo {
+        width: auto;
+        height: 90%;
+      }
+      #nutmenu {
+        border: 0;
+        margin-right: 10px;
+      }
+
+      #menu2 li:hover,
+      #menu2 button:hover {
+        background-color: rgb(7, 83, 213);
+      }
+      #menu1 span {
+        font-size: 30px;
+      }
+      #menu1 li:hover,
+      #menu1 span:hover {
+        color: orange;
+      }
+      .modal-dialog {
+        margin: 0;
+        height: 100%;
+      }
+
+      .modal-content {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+      }
+      .modal.fade .modal-dialog {
+        transform: translateX(-100%);
+      }
+
+      .modal.show .modal-dialog {
+        transform: translateX(0);
+        padding-right: 0 !important;
+      }
+      ul {
+        list-style: none;
+      }
+      #menu1 li {
+        display: flex;
+      }
+      a {
+        text-decoration: none;
+        color: black;
+      }
+      #menu1,header {
+        background-color: white;
+        height: 80px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+      }
+      #menu2 {
+        padding: 0;
+        position: fixed;
+        bottom: 0%;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+      }
+      #menu2 li {
+        padding: 0px 30px;
+      }
+
+      .modal-body a {
+        width: 90%;
+      }
+      #dropdownitem {
+        width: 30px;
+        height: 30px;
+        background-color: white;
+      }
+      #dropdownitem:hover {
+        color: aliceblue;
+        border-radius: 50%;
+        background-color: rgb(12, 90, 207);
+      }
+      .dropdown {
+        margin-bottom: 10px;
+      }
+      .dropdown-menu {
+        display: none;
+      }
+      
+    </style>
+    <script src="../jquery-4.0.0.js"></script>
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script>
+      $(document).on("click", "#dropdownitem", function () {
+        let menu = $(this).next(".dropdown-menu");
+        $(".dropdown-menu").not(menu).slideUp();
+        menu.slideToggle();
+      });
+    </script>
+  </head>
+  <body>
+    <div class="container">
+      <!-- menu1 -->
+      <nav class="navbar navbar-light d-none d-md-flex bg-light" id="menu1">
+        <div class="container-fluid h-100">
+          <div class="w-50 d-flex h-100 align-items-center">
+            <button
+              class="navbar-toggler collapsed"
+              type="button"
+              data-bs-toggle="modal"
+              data-bs-target="#staticBackdrop"
+              id="nutmenu"
+            >
+              <span class="icon">☰</span>
+            </button>
+            <img src="../IMG/logo.png" alt="" id="logo" />
+          </div>
+          <div class="navbar navbar-expand w-50" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">Link</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  Dropdown
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#">Action</a></li>
+                  <li><a class="dropdown-item" href="#">Another action</a></li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <a class="dropdown-item" href="#">Something else here</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link disabled">Disabled</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+      <!-- menu2 -->
+      <nav class="navbar navbar-light bg-light d-flex d-md-none" id="menu2">
+        <div class="container-fluid">
+          <div class="container-fluid d-flex">
+            <button
+              class="navbar-toggler collapsed my-auto"
+              type="button"
+              data-bs-toggle="modal"
+              data-bs-target="#staticBackdrop"
+              id="nutmenu"
+            >
+              <span class="icon">☰</span>
+            </button>
+
+            <div
+              class="navbar navbar-expand container-fluid"
+              id="navbarSupportedContent"
+            >
+              <ul class="navbar-nav m-auto">
+                <li class="nav-item">
+                  <a class="nav-link active" aria-current="page" href="#"
+                    >Home</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#">Link</a>
+                </li>
+
+                <li class="nav-item">
+                  <a class="nav-link" href="#">Thông Tin</a>
+                </li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-warning w-25">ĐẶT NGAY</button>
+          </div>
+        </div>
+      </nav>
+      <!-- sidebar -->
+      <div
+        class="modal float-start"
+        id="staticBackdrop"
+        data-bs-backdrop="static"
+        data-bs-keyboard="false"
+        tabindex="-1"
+        aria-labelledby="staticBackdropLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-dialog-scrollable">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="staticBackdropLabel"></h5>
+              <button
+                type="button"
+                class="btn-close bg-warning"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="modal-body">
+              <img src="../IMG/logo.png" alt="" class="w-100 h-25" />
+              <nav class="navbar navbar-light w-100">
+                <div class="container-fluid">
+                  <div class="w-100" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 flex-column">
+                      <li class="nav-item dropdown">
+                        <a class="d-inline-block" href="#"> Dropdown </a
+                        ><button
+                          class="border-0"
+                          role="button"
+                          id="dropdownitem"
+                        >
+                          +
+                        </button>
+
+                        <ul class="dropdown-menu">
+                          <li><a class="dropdown-item" href="#">Action</a></li>
+                          <li>
+                            <a class="dropdown-item" href="#">Another action</a>
+                          </li>
+                          <li><hr class="dropdown-divider" /></li>
+                          <li>
+                            <a class="dropdown-item" href="#"
+                              >Something else here</a
+                            >
+                          </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a class="d-inline-block" href="#"> Dropdown </a
+                        ><button
+                          class="border-0"
+                          role="button"
+                          id="dropdownitem"
+                        >
+                          +
+                        </button>
+
+                        <ul class="dropdown-menu">
+                          <li><a class="dropdown-item" href="#">Action</a></li>
+                          <li>
+                            <a class="dropdown-item" href="#">Another action</a>
+                          </li>
+                          <li><hr class="dropdown-divider" /></li>
+                          <li>
+                            <a class="dropdown-item" href="#"
+                              >Something else here</a
+                            >
+                          </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a class="d-inline-block" href="#"> Dropdown </a
+                        ><button
+                          class="border-0"
+                          role="button"
+                          id="dropdownitem"
+                        >
+                          +
+                        </button>
+
+                        <ul class="dropdown-menu">
+                          <li><a class="dropdown-item" href="#">Action</a></li>
+                          <li>
+                            <a class="dropdown-item" href="#">Another action</a>
+                          </li>
+                          <li><hr class="dropdown-divider" /></li>
+                          <li>
+                            <a class="dropdown-item" href="#"
+                              >Something else here</a
+                            >
+                          </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a class="d-inline-block" href="#"> Dropdown </a
+                        ><button
+                          class="border-0"
+                          role="button"
+                          id="dropdownitem"
+                        >
+                          +
+                        </button>
+
+                        <ul class="dropdown-menu">
+                          <li><a class="dropdown-item" href="#">Action</a></li>
+                          <li>
+                            <a class="dropdown-item" href="#">Another action</a>
+                          </li>
+                          <li><hr class="dropdown-divider" /></li>
+                          <li>
+                            <a class="dropdown-item" href="#"
+                              >Something else here</a
+                            >
+                          </li>
+                        </ul>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a class="d-inline-block" href="#"> Dropdown </a
+                        ><button
+                          class="border-0"
+                          role="button"
+                          id="dropdownitem"
+                        >
+                          +
+                        </button>
+
+                        <ul class="dropdown-menu">
+                          <li><a class="dropdown-item" href="#">Action</a></li>
+                          <li>
+                            <a class="dropdown-item" href="#">Another action</a>
+                          </li>
+                          <li><hr class="dropdown-divider" /></li>
+                          <li>
+                            <a class="dropdown-item" href="#"
+                              >Something else here</a
+                            >
+                          </li>
+                        </ul>
+                      </li>
+
+                      <li class="nav-item">
+                        <a class="nav-link" href="#">Home</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link" href="#">Link</a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a class="nav-link" href="#">Disabled</a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <header class="d-flex d-md-none w-100" style="height: 60px">
+      <div class="container-fluid h-100">
+        <div class="row border border-1 h-100 align-items-center">
+          <div class="col-4">
+            <img src="../IMG/logo.png" style="height: 50px" />
+          </div>
+
+          <div class="col-4 text-center">
+            <p class="mb-0">địa chỉ</p>
+          </div>
+
+          <div class="col-4 text-end">
+            <p class="mb-0">© 2026 Hy-Halona</p>
+          </div>
+        </div>
+      </div>
+    </header>
+  </body>
+</html>

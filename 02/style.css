@@ -1,0 +1,113 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+}
+.container > img {
+  width: 80%;
+}
+
+.carousel-item {
+  height: 60vh;
+}
+.carousel-item img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.crs2 .carousel-inner {
+  margin: auto;
+  width: 70%;
+  display: flex;
+}
+.crs2 .carousel-item {
+  display: flex;
+}
+.crs2 .carousel-item > div {
+  flex: 0 0 50%;
+  max-width: 50%;
+  padding: 10px;
+}
+.crs {
+  width: 90%;
+  margin: auto;
+  position: relative;
+  margin: 100px auto;
+}
+.crs .list::-webkit-scrollbar {
+  display: none;
+}
+.crs .list {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+}
+.crs .list-item {
+  min-width: 50%;
+}
+
+.crs .card {
+  width: 100%;
+}
+.crs .card img {
+  height: 350px;
+}
+.crs #bt {
+  display: flex;
+  height: 350px;
+  position: absolute;
+  width: 10%;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+}
+.crs .right:hover,
+.crs .left:hover {
+  margin: auto;
+  color: rgb(15, 202, 226);
+  border: none;
+  background: rgba(184, 180, 180, 0.2);
+  transition: 0.3s;
+  border-radius: 15px;
+}
+.crs .left {
+  position: absolute;
+  font-size: 60px;
+  color: aliceblue;
+  left: 0;
+  top: 0;
+}
+.crs .right {
+  position: absolute;
+  font-size: 60px;
+  color: aliceblue;
+  right: 0;
+  top: 0;
+}
+
+.tieude {
+  width: 80%;
+  margin: 50px auto;
+}
+h2 {
+  display: flex;
+  margin-left: 10px 20px;
+}
+.box {
+  margin: 80px auto;
+}
+.footter {
+  position: absolute;
+  bottom: 0;
+}
+
+.path {
+  display: flex;
+  height: 40px;
+  margin: 20px;
+}

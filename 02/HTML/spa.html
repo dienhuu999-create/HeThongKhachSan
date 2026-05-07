@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SucKhoe</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../style.css" />
+    <style></style>
+
+    <script src="../jquery-4.0.0.js"></script>
+    <script>
+      $(document).ready(function () {
+        $("#nav").load("menu.html");
+        $("#ft").load("footer.html");
+        $("#crs").load("carousel.html");
+      });
+    </script>
+
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script src="../jq.js"></script>
+  </head>
+  <body>
+    <div id="nav"></div>
+    <div id="carouselExample" class="carousel slide mb-5" data-bs-ride="carousel">
+      <div class="carousel-inner h-25">
+        <div class="carousel-item active">
+          <img src="../IMG/skcrs1.webp" class="d-block w-100" alt="" />
+        </div>
+        <div class="carousel-item">
+          <img src="../IMG/skcrs2.webp" class="d-block w-100" alt="" />
+        </div>
+        <div class="carousel-item">
+          <img src="../IMG/skcrs3.webp" class="d-block w-100" alt="" />
+        </div>
+      </div>
+      <button
+        class="carousel-control-prev"
+        type="button"
+        data-bs-target="#carouselExample"
+        data-bs-slide="prev"
+      >
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button
+        class="carousel-control-next"
+        type="button"
+        data-bs-target="#carouselExample"
+        data-bs-slide="next"
+      >
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+    <div class="container w-75">
+      <div class="path">
+        <a href="">Trang chủ</a>
+        <span>-></span>
+        <a href="">Sức Khỏe</a>
+        <span>-></span>
+        <a href="" class="text-warning">Spa</a>
+      </div>
+      <div class="tieude text-center">
+        <h1>Serenity Aura Spa</h1>
+        <h4>
+          Hành trình tái sinh năng lượng – Chạm đến phiên bản cân bằng nhất của
+          bạn
+        </h4>
+      </div>
+
+      <div class="d-flex mb-5">
+          <img
+            src="../IMG/spa1.webp"
+            alt=""
+            class="w-50 d-flex m-auto me-5"
+            style="border-radius: 15px"
+          />
+          <p>
+            Chúng tôi tạo ra những liệu trình chăm sóc sức khỏe độc đáo vượt ngoài
+            các phương pháp trị liệu spa thông thường và được thiết kế để giảm bớt
+            căng thẳng hàng ngày. Mang đến trải nghiệm thư giãn hoàn toàn mới mẻ, du
+            khách có thể tận hưởng liệu trình spa trọn gói hằng ngày khi đã được bao
+            gồm trong giá phòng
+          </p>
+      </div>
+
+      <div class="mb-5" id="crs"></div>
+    </div>
+    <div id="ft"></div>
+  </body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UuDaiDacBiet</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      img {
+        width: 100%;
+      }
+      .carousel-item {
+        min-height: 520px;
+      }
+      .card img {
+        height: 350px;
+        object-fit: cover;
+      }
+      .card-body{
+        text-align: center;
+        font-size: 30px;
+      }
+    </style>
+    <script src="../jquery-4.0.0.js"></script>
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script src="../jq.js"></script>
+    <script>
+      $(document).ready(function () {
+        $("#nav").load("menu.html");
+        $("#ft").load("footer.html");
+      });
+    </script>
+  </head>
+  <body>
+    <div id="nav" class="mb-5"></div>
+    <div class="container w-75">
+      <div class="d-flex ms-5">
+        <a href="">Trang chủ</a>
+        <span>-></span>
+        <a href="" class="text-warning">Ưu Đãi Đặc Biệt</a>
+      </div>
+      <div class="tieude text-center">
+        <h1>Ưu Đãi Đặc Biệt</h1>
+      </div>
+
+      <div
+        id="carouselExampleIndicators"
+        class="carousel slide mb-5"
+        data-bs-ride="carousel"
+      >
+        <div class="carousel-indicators">
+          <button
+            type="button"
+            data-bs-target="#carouselExampleIndicators"
+            data-bs-slide-to="0"
+            class="active"
+            aria-current="true"
+            aria-label="Slide 1"
+          ></button>
+          <button
+            type="button"
+            data-bs-target="#carouselExampleIndicators"
+            data-bs-slide-to="1"
+            aria-label="Slide 2"
+          ></button>
+          <!-- <button
+            type="button"
+            data-bs-target="#carouselExampleIndicators"
+            data-bs-slide-to="2"
+            aria-label="Slide 3"
+          ></button> -->
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="d-flex gap-4">
+              <div class="card w-50">
+                <div class="card-body">
+                  <img src="../IMG/ud1.png" alt="" />
+                  <p class="card-text">Grand Festive Getaway</p>
+                  <button type="button" class="btn btn-outline-dark"><a href="#">Xem Thêm</a></button>
+                </div>
+                
+              </div>
+              <div class="card w-50">
+                <div class="card-body">
+                  <img src="../IMG/ud2.png" alt="" />
+                  <p class="card-text">Sky-High Seafood Buffet</p>
+                  <button type="button" class="btn btn-outline-dark"><a href="#">Xem Thêm</a></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="d-flex gap-4">
+              <div class="card w-50">
+                <div class="card-body">
+                  <img src="../IMG/ud3.png" alt="" />
+                  <p class="card-text">
+                    Love To The Moon – Set Dinner Lãng Mạn
+                  </p>
+                  <button type="button" class="btn btn-outline-dark"><a href="#">Xem Thêm</a></button>
+                </div>
+                
+              </div>
+              <div class="card w-50">
+                <div class="card-body">
+                  <img src="../IMG/ud5.png" alt="" />
+                  <p class="card-text">High Tea – Trà Chiều Thư Giãn</p>
+                  <button type="button" class="btn btn-outline-dark"><a href="#">Xem Thêm</a></button>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+        <button
+          class="carousel-control-prev"
+          type="button"
+          data-bs-target="#carouselExampleIndicators"
+          data-bs-slide="prev"
+        >
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button
+          class="carousel-control-next"
+          type="button"
+          data-bs-target="#carouselExampleIndicators"
+          data-bs-slide="next"
+        >
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+  </body>
+  <footer id="ft"></footer>
+</html>
